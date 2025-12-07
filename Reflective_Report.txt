@@ -1,0 +1,76 @@
+================================================================================
+REFLECTIVE REPORT
+Healthcare Management System Implementation
+
+Student: Pranjal Deshmukh
+Module: Software Architecture – Part 2
+
+================================================================================
+
+INTRODUCTION
+
+This reflective report explains how the Part 1 design artefacts were translated
+into a working Healthcare Management System for Part 2. The focus of the
+implementation was to apply the Model-View-Controller (MVC) architectural
+pattern, supported by object-oriented principles and the Singleton design
+pattern, using plain Java and Swing.
+
+TRANSLATION OF PART 1 DESIGNS TO IMPLEMENTATION
+
+The Part 1 class diagram provided the structural foundation for the system.
+All major domain entities such as Patient, Appointment, Prescription, Referral,
+Doctor, and AdminStaff were implemented directly from the design. Relationships
+defined in Part 1 were preserved in code. For example, composition is reflected
+where a Patient contains medical-related data, while aggregation is demonstrated
+through AdminStaff managing Appointment objects. These relationships ensure the
+implementation remains aligned with the original system design.
+
+The Part 1 use case diagram strongly influenced controller method design.
+Use cases such as “Register Patient”, “Create Prescription”, “Schedule
+Appointment”, and “Send Referral” were translated into clear controller actions
+within PatientController, PrescriptionController, AppointmentController, and
+ReferralController. This direct mapping ensured traceability between analysis,
+design, and implementation stages.
+
+MODEL-VIEW-CONTROLLER ARCHITECTURE IMPLEMENTATION
+
+The system follows a strict MVC structure using separate packages for each layer.
+The Model layer contains all domain classes and is responsible only for holding
+data and basic behaviour. Each model uses private fields with getters and setters
+to enforce encapsulation and data integrity.
+
+The View layer is implemented using Java Swing components. Classes such as
+MainFrame and individual panel classes provide a tab-based graphical interface.
+The view layer contains no business logic and only handles user interaction and
+data display. All user actions are delegated to the controller layer, maintaining
+a clean separation of concerns.
+
+The Controller layer acts as the intermediary between the model and the view.
+Controllers manage in-memory data using ArrayList collections and are responsible
+for all CRUD operations. They also handle file persistence through CSV utilities,
+ensuring that changes are saved immediately.
+
+DESIGN PATTERNS AND TECHNICAL APPROACH
+
+The Singleton design pattern is implemented in the ReferralManager class. This
+ensures that only one instance manages referral processing, email generation, and
+audit tracking throughout the system. Centralising this functionality prevents
+data inconsistency and reflects real-world healthcare workflows where referrals
+must be coordinated through a single authority.
+
+CSV files were used for data storage as required by the assignment. Implementing
+custom CSV reader and writer utilities improved understanding of Java file I/O,
+data parsing, and persistence without relying on databases or external libraries.
+
+CONCLUSION
+
+Overall, the Healthcare Management System successfully implements the Part 1
+design using MVC architecture and appropriate design patterns. The project
+strengthened practical understanding of software architecture, object-oriented
+design, and Java Swing development. The experience highlighted the importance of
+clean separation of concerns and demonstrated how theoretical design concepts can
+be translated into a functional software system.
+
+================================================================================
+END OF REPORT
+================================================================================
